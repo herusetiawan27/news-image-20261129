@@ -9,11 +9,11 @@ drawn as a newspaper front page: "The World Today", Sunday 29 November 2026.
 Entry for the make.fun competition `news-image-20261129` ($100);
 deadline 1 December 2026, 08:00 WITA.
 
-Running `node main.ts` writes the image, byte for byte, to
-`/output/entry.png`. The program needs no network: the front page ships in
-this repository as `entry.png` (1024x1024), and the entrypoint checks it
-first — PNG signature, the 1 MiB size cap, and a CRC-32 pass over every
-chunk — before copying it to the output path.
+Run it with `node main.ts`: the front page, held in this repository as
+`entry.png` (1024x1024), is written byte for byte to `/output/entry.png`.
+No network is needed. Before copying, the program proves the image is
+sound — PNG signature, the 1 MiB size cap, and a CRC-32 pass over every
+chunk — so a damaged file fails the run instead of shipping.
 
 ## The six stories
 
